@@ -1,665 +1,595 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RxPulse — Understand your reports, keep up with your medicines</title>
+  <title>Thynk AI — Live life in a better way</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/output.css" />
 </head>
-<body class="min-h-screen font-sans text-slate-800 antialiased">
+<body class="min-h-screen">
 
-  <!-- ============================ HEADER ============================ -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+  <!-- ============================ WELCOME FLOW ============================ -->
+  <div id="welcome">
+    <div class="mx-auto grid min-h-screen w-full max-w-[1400px] items-center gap-5 px-4 py-6 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-10">
 
-      <div class="flex h-16 items-center justify-between gap-3">
-        <!-- Brand -->
-        <a href="#" class="flex shrink-0 items-center gap-2.5">
-          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white">
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h3l2-5 3 10 2.5-7 1.5 2h6" />
+      <!-- Brand panel -->
+      <div class="relative overflow-hidden rounded-[2rem] bg-[var(--dark)] p-7 text-white shadow-glass sm:p-10 lg:min-h-[600px] lg:p-12">
+        <div class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#4f6df5] opacity-60 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-20 h-56 w-56 rounded-full bg-[#34d399] opacity-50 blur-3xl"></div>
+
+        <div class="relative flex h-full flex-col justify-between gap-8">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20v-8M12 13c0-4-2.5-6-6.5-6 0 4 2.5 6 6.5 6zM12 11c0-3.5 2-5.5 6-5.5 0 3.5-2 5.5-6 5.5z" />
+              </svg>
+            </span>
+            <span class="text-[17px] font-extrabold tracking-tight">Thynk AI</span>
+          </div>
+
+          <div>
+            <h1 class="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[56px]">Live life in<br />a better way.</h1>
+            <p class="mt-4 max-w-sm text-[15px] leading-relaxed text-white/85">Meals, water, steps, sleep and medicines, with a friendly companion who keeps you on track.</p>
+          </div>
+
+          <div class="flex items-end justify-between gap-4">
+            <div class="flex flex-wrap gap-2">
+              <span class="pill bg-white/15 text-white">Private by design</span>
+              <span class="pill bg-white/15 text-white">Demo mode</span>
+            </div>
+            <div class="hidden w-[110px] shrink-0 sm:block" id="hero-blob"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form panel -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5" id="dots">
+            <i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+          </div>
+          <div class="nav-shell flex items-center gap-1 rounded-full p-1">
+            <button type="button" class="theme-btn theme-btn-active" data-theme-btn="light" aria-label="Light mode">
+              <span data-i="sun" class="block h-[15px] w-[15px]"></span>
+            </button>
+            <button type="button" class="theme-btn" data-theme-btn="dark" aria-label="Dark mode">
+              <span data-i="moon" class="block h-[15px] w-[15px]"></span>
+            </button>
+            <button type="button" class="theme-btn" data-theme-btn="colorful" aria-label="Colorful mode">
+              <span data-i="spark" class="block h-[15px] w-[15px]"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sign in -->
+        <div class="glass p-6 sm:p-8" id="step-login">
+          <h2 class="text-2xl font-extrabold tracking-tight">Sign in</h2>
+          <p class="muted mt-1.5 text-[13px]">Demo mode. Any details work.</p>
+
+          <label class="mt-6 block">
+            <span class="label">Email</span>
+            <input class="field mt-1.5" id="login-email" type="email" value="rafi@family.app" autocomplete="email" />
+          </label>
+          <label class="mt-3 block">
+            <span class="label">Password</span>
+            <input class="field mt-1.5" id="login-pass" type="password" value="password123" autocomplete="current-password" />
+          </label>
+
+          <button type="button" class="btn mt-6 w-full" id="login-btn">Sign in</button>
+          <button type="button" class="btn btn-soft mt-2 w-full" data-toast="Google sign-in needs the backend">Continue with Google</button>
+          <button type="button" class="btn btn-soft mt-2 w-full" id="create-btn">Create an account</button>
+        </div>
+
+        <!-- Step 1: profile -->
+        <div class="glass hidden p-6 sm:p-8" id="step-profile">
+          <h2 class="text-2xl font-extrabold tracking-tight">Tell us about you</h2>
+          <p class="muted mt-1.5 text-[13px]">We use this to size your daily goals.</p>
+
+          <div class="mt-5 grid grid-cols-2 gap-3">
+            <label class="block">
+              <span class="label">Name</span>
+              <input class="field mt-1.5" id="ob-name" value="Rafi" />
+            </label>
+            <label class="block">
+              <span class="label">Age</span>
+              <input class="field mt-1.5" id="ob-age" type="number" value="32" min="12" max="100" />
+            </label>
+            <label class="block">
+              <span class="label">Height (cm)</span>
+              <input class="field mt-1.5" id="ob-height" type="number" value="172" min="100" max="230" />
+            </label>
+            <label class="block">
+              <span class="label">Weight (kg)</span>
+              <input class="field mt-1.5" id="ob-weight" type="number" value="78" min="30" max="250" />
+            </label>
+          </div>
+
+          <label class="mt-3 block">
+            <span class="label">Target weight (kg)</span>
+            <input class="field mt-1.5" id="ob-target" type="number" value="72" min="30" max="250" />
+          </label>
+
+          <p class="label mt-4">Gender</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <button type="button" class="chip chip-active" data-gender="Male">Male</button>
+            <button type="button" class="chip" data-gender="Female">Female</button>
+            <button type="button" class="chip" data-gender="Other">Other</button>
+          </div>
+        </div>
+
+        <!-- Step 2: conditions -->
+        <div class="glass hidden p-6 sm:p-8" id="step-conditions">
+          <h2 class="text-2xl font-extrabold tracking-tight">Any health conditions?</h2>
+          <p class="muted mt-1.5 text-[13px]">Pick all that apply. Tips adapt to you.</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <button type="button" class="chip" data-condition="None">None</button>
+            <button type="button" class="chip chip-active" data-condition="Diabetes">Diabetes</button>
+            <button type="button" class="chip" data-condition="Heart condition">Heart condition</button>
+            <button type="button" class="chip" data-condition="High blood pressure">High blood pressure</button>
+            <button type="button" class="chip" data-condition="Injury recovery">Injury recovery</button>
+          </div>
+        </div>
+
+        <!-- Step 3: goal -->
+        <div class="glass hidden p-6 sm:p-8" id="step-goal">
+          <h2 class="text-2xl font-extrabold tracking-tight">What do you want to achieve?</h2>
+          <p class="muted mt-1.5 text-[13px]">Write it in your own words.</p>
+          <textarea class="field mt-5" id="ob-goal" rows="4">I want to lose 6 kg in 3 months and keep my sugar under control by walking every morning.</textarea>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button type="button" class="chip" data-fill="Lose weight and feel fit in 3 months">Lose weight</button>
+            <button type="button" class="chip" data-fill="Control my diabetes with a daily morning walk">Control diabetes</button>
+            <button type="button" class="chip" data-fill="Build a steady sleep and water routine">Better routine</button>
+          </div>
+        </div>
+
+        <!-- Step 4: companion -->
+        <div class="glass hidden p-6 sm:p-8" id="step-companion">
+          <h2 class="text-2xl font-extrabold tracking-tight">Meet your companion</h2>
+          <p class="muted mt-1.5 text-[13px]">Choose who cheers you on every day.</p>
+          <div class="mt-5 grid grid-cols-2 gap-3" id="companion-grid"></div>
+        </div>
+
+        <!-- Step 5: plan -->
+        <div class="glass hidden p-6 sm:p-8" id="step-plan">
+          <div class="text-center">
+            <div class="mx-auto w-[130px]" id="plan-blob"></div>
+            <h2 class="mt-4 text-2xl font-extrabold tracking-tight" id="plan-title">Building your plan…</h2>
+            <p class="muted mt-1.5 text-[13px]" id="plan-sub">Reading your goals and conditions.</p>
+          </div>
+          <div class="mt-5 space-y-2.5" id="plan-card"></div>
+        </div>
+
+        <button type="button" class="btn hidden w-full" id="onb-next">Continue</button>
+        <p class="muted hidden text-center text-[12px]" id="onb-hint">Step 1 of 4</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== APP SHELL ============================== -->
+  <div id="app-shell" class="hidden">
+  <div class="mx-auto flex w-full max-w-[1500px] gap-6 px-4 pb-28 sm:px-6 lg:gap-8 lg:px-8 lg:pb-10">
+
+    <!-- ============================ SIDEBAR (desktop) ============================ -->
+    <aside class="sticky top-0 hidden h-screen w-56 shrink-0 flex-col justify-between py-7 lg:flex xl:w-64">
+      <div>
+        <a href="#" class="flex items-center gap-2.5">
+          <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-a1 via-a4 to-a3 text-white shadow-glass">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20v-8M12 13c0-4-2.5-6-6.5-6 0 4 2.5 6 6.5 6zM12 11c0-3.5 2-5.5 6-5.5 0 3.5-2 5.5-6 5.5z" />
             </svg>
           </span>
           <span class="leading-tight">
-            <span class="block text-[15px] font-bold tracking-tight text-slate-900">RxPulse</span>
-            <span class="hidden text-[11px] text-slate-500 sm:block">Your health, made readable</span>
+            <span class="block text-[17px] font-extrabold tracking-tight">Thynk AI</span>
+            <span class="muted block text-[11px]">Live life in a better way</span>
           </span>
         </a>
 
-        <!-- Desktop nav -->
-        <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
-          <button type="button" data-panel="dashboard" class="nav-tab nav-tab-active">Dashboard</button>
-          <button type="button" data-panel="reports" class="nav-tab">
-            Reports
-            <span class="js-pending-badge ml-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-100 px-1.5 text-[10px] font-bold text-amber-700">1</span>
+        <nav class="mt-9 flex flex-col gap-1" aria-label="Main">
+          <button type="button" data-panel="home" class="nav-item nav-item-active">
+            <span data-i="home" class="block h-5 w-5"></span>Home
           </button>
-          <button type="button" data-panel="medications" class="nav-tab">Medicines</button>
-          <button type="button" data-panel="lifestyle" class="nav-tab">Daily tracking</button>
-          <button type="button" data-panel="wellbeing" class="nav-tab">Sleep &amp; screen</button>
-          <button type="button" data-panel="profile" class="nav-tab">Profile</button>
+          <button type="button" data-panel="meals" class="nav-item">
+            <span data-i="bowl" class="block h-5 w-5"></span>Meals &amp; AI
+          </button>
+          <button type="button" data-panel="health" class="nav-item">
+            <span data-i="heart" class="block h-5 w-5"></span>Health &amp; Meds
+          </button>
+          <button type="button" data-panel="leaderboard" class="nav-item">
+            <span data-i="trophy" class="block h-5 w-5"></span>Leaderboard
+          </button>
         </nav>
-
-        <!-- Account -->
-        <div class="flex shrink-0 items-center gap-3">
-          <div class="flex items-center gap-2.5">
-            <div class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 text-[13px] font-bold text-brand-700 ring-1 ring-brand-200">
-              K
-            </div>
-            <span class="hidden text-sm font-semibold text-slate-700 sm:block">Kashif</span>
-          </div>
-        </div>
       </div>
 
-      <!-- Mobile nav -->
-      <nav class="-mx-4 flex gap-1 overflow-x-auto px-4 pb-3 md:hidden" aria-label="Main mobile">
-        <button type="button" data-panel="dashboard" class="nav-tab nav-tab-active">Dashboard</button>
-        <button type="button" data-panel="reports" class="nav-tab">
-          Reports
-          <span class="js-pending-badge ml-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-100 px-1.5 text-[10px] font-bold text-amber-700">1</span>
-        </button>
-        <button type="button" data-panel="medications" class="nav-tab">Medicines</button>
-        <button type="button" data-panel="lifestyle" class="nav-tab">Daily tracking</button>
-        <button type="button" data-panel="wellbeing" class="nav-tab">Sleep &amp; screen</button>
-        <button type="button" data-panel="profile" class="nav-tab">Profile</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-
-    <!-- ======================= DASHBOARD ======================= -->
-    <section data-panel-view="dashboard" class="space-y-6">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p class="text-sm text-slate-500">Wednesday, 3 December 2026</p>
-          <h1 id="greeting" class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Hello, Kashif
-          </h1>
-        </div>
-        <button type="button" data-goto="reports" class="btn-primary">
-          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L8 8m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
-          </svg>
-          Upload a report
-        </button>
-      </div>
-
-      <!-- Pending review banner -->
-      <div id="pending-banner" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-3.5">
-        <div class="flex items-start gap-3">
-          <svg class="mt-0.5 h-5 w-5 shrink-0 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.5h.01M10.34 3.94l-7.5 12.6A1.9 1.9 0 004.47 19.5h15.06a1.9 1.9 0 001.63-2.96l-7.5-12.6a1.9 1.9 0 00-3.32 0z" />
-          </svg>
-          <div>
-            <p class="text-sm font-semibold text-amber-900">1 report needs your review</p>
-            <p class="text-[13px] text-amber-800/80">We read <span class="font-medium">blood-test-nov.pdf</span>. Check the numbers before they are saved.</p>
-          </div>
-        </div>
-        <button type="button" data-goto="reports" class="rounded-xl bg-amber-500 px-3.5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-amber-600">
-          Review now
-        </button>
-      </div>
-
-      <!-- Key numbers -->
-      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div class="card p-5">
-          <div class="flex items-center justify-between">
-            <p class="text-[13px] font-medium text-slate-500">Adherence this week</p>
-            <span class="icon-tile bg-brand-50 text-brand-600">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </span>
-          </div>
-          <p class="mt-3 text-2xl font-bold tracking-tight text-slate-900">
-            <span id="stat-adherence">88</span>%
-          </p>
-          <p id="stat-adherence-note" class="mt-1 text-[12px] text-slate-500">Average of the last 7 days</p>
-        </div>
-
-        <div class="card p-5">
-          <div class="flex items-center justify-between">
-            <p class="text-[13px] font-medium text-slate-500">Doses today</p>
-            <span class="icon-tile bg-sky-50 text-sky-600">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 1.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </span>
-          </div>
-          <p class="mt-3 text-2xl font-bold tracking-tight text-slate-900">
-            <span id="stat-doses">1</span><span class="text-slate-400">/3</span>
-          </p>
-          <p id="stat-doses-note" class="mt-1 text-[12px] text-slate-500">Next: Metformin at 1:00 PM</p>
-        </div>
-
-        <div class="card p-5">
-          <div class="flex items-center justify-between">
-            <p class="text-[13px] font-medium text-slate-500">Water</p>
-            <span class="icon-tile bg-cyan-50 text-cyan-600">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5S6 10.2 6 14.5a6 6 0 0012 0C18 10.2 12 3.5 12 3.5z" />
-              </svg>
-            </span>
-          </div>
-          <p class="mt-3 text-2xl font-bold tracking-tight text-slate-900">
-            <span id="stat-water">1,250</span><span class="ml-1 text-sm font-medium text-slate-400">/ 1,500 mL</span>
-          </p>
-          <p class="mt-1 text-[12px] text-slate-500">Limited by your health profile</p>
-        </div>
-
-        <div class="card p-5">
-          <div class="flex items-center justify-between">
-            <p class="text-[13px] font-medium text-slate-500">Steps</p>
-            <span class="icon-tile bg-violet-50 text-violet-600">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 20l6-16 4 10 2-4 4 10" />
-              </svg>
-            </span>
-          </div>
-          <p class="mt-3 text-2xl font-bold tracking-tight text-slate-900">
-            <span id="stat-steps">6,240</span><span class="ml-1 text-sm font-medium text-slate-400">/ 8,000</span>
-          </p>
-          <p class="mt-1 text-[12px] text-slate-500">78% of today's goal</p>
-        </div>
-      </div>
-
-      <div class="grid gap-4 lg:grid-cols-5">
-        <!-- Today's medicines -->
-        <div class="card p-5 sm:p-6 lg:col-span-3">
-          <div class="flex items-center justify-between gap-3">
-            <div>
-              <h2 class="text-base font-bold text-slate-900">Today's medicines</h2>
-              <p class="mt-0.5 text-[13px] text-slate-500">Tap an action to log the dose.</p>
-            </div>
-            <button type="button" data-goto="medications" class="text-[13px] font-semibold text-brand-700 hover:text-brand-800">
-              All medicines
+      <div class="space-y-3">
+        <div class="glass p-3">
+          <p class="label px-1">Theme</p>
+          <div class="mt-2 flex items-center gap-1 rounded-full bg-[var(--track)] p-1">
+            <button type="button" class="theme-btn theme-btn-active" data-theme-btn="light" aria-label="Light mode">
+              <span data-i="sun" class="block h-[15px] w-[15px]"></span>
+            </button>
+            <button type="button" class="theme-btn" data-theme-btn="dark" aria-label="Dark mode">
+              <span data-i="moon" class="block h-[15px] w-[15px]"></span>
+            </button>
+            <button type="button" class="theme-btn" data-theme-btn="colorful" aria-label="Colorful mode">
+              <span data-i="spark" class="block h-[15px] w-[15px]"></span>
             </button>
           </div>
-          <div id="today-doses" class="mt-4 divide-y divide-slate-100"></div>
         </div>
+        <p class="muted px-1 text-[11px] leading-relaxed">Design rebuilt from the Thynk Android app · demo data</p>
+      </div>
+    </aside>
 
-        <!-- Weekly adherence -->
-        <div class="card flex flex-col p-5 sm:p-6 lg:col-span-2">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">This week</h2>
-            <p class="mt-0.5 text-[13px] text-slate-500">Doses you actually took.</p>
+    <!-- ================================ CONTENT ================================ -->
+    <main class="min-w-0 flex-1 py-4 lg:py-8">
+
+      <!-- Mobile top bar -->
+      <div class="mb-4 flex items-center justify-between gap-3 lg:hidden">
+        <a href="#" class="flex items-center gap-2">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-a1 via-a4 to-a3 text-white">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20v-8M12 13c0-4-2.5-6-6.5-6 0 4 2.5 6 6.5 6zM12 11c0-3.5 2-5.5 6-5.5 0 3.5-2 5.5-6 5.5z" />
+            </svg>
+          </span>
+          <span class="text-[15px] font-extrabold tracking-tight">Thynk AI</span>
+        </a>
+        <div class="flex items-center gap-2">
+          <div class="nav-shell flex items-center gap-1 rounded-full p-1">
+            <button type="button" class="theme-btn theme-btn-active" data-theme-btn="light" aria-label="Light mode">
+              <span data-i="sun" class="block h-[15px] w-[15px]"></span>
+            </button>
+            <button type="button" class="theme-btn" data-theme-btn="dark" aria-label="Dark mode">
+              <span data-i="moon" class="block h-[15px] w-[15px]"></span>
+            </button>
+            <button type="button" class="theme-btn" data-theme-btn="colorful" aria-label="Colorful mode">
+              <span data-i="spark" class="block h-[15px] w-[15px]"></span>
+            </button>
           </div>
-          <div id="week-chart" class="mt-6 flex flex-1 items-end justify-between gap-2"></div>
-          <p class="mt-4 border-t border-slate-100 pt-3 text-[12px] text-slate-500">
-            Average <span id="week-average" class="font-semibold text-slate-700">88%</span> · one day at 75% or below is shown in amber.
-          </p>
+          <span class="avatar !h-9 !w-9 !text-[13px]" id="avatar-initial">R</span>
         </div>
       </div>
-    </section>
 
-    <!-- ======================= REPORTS ======================= -->
-    <section data-panel-view="reports" class="hidden space-y-6">
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Reports and prescriptions</h1>
-        <p class="mt-2 max-w-2xl text-[14px] text-slate-600">
-          Upload a PDF. RxPulse reads it and explains it in plain language — then waits for you to check the numbers before anything is saved.
-        </p>
-      </div>
+      <!-- ================================ HOME ================================ -->
+      <section data-panel-view="home" class="space-y-4 lg:space-y-5">
 
-      <!-- Upload -->
-      <div class="card flex flex-col items-center gap-3 border-dashed p-8 text-center">
-        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 text-brand-600">
-          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L8 8m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
-          </svg>
-        </span>
-        <div>
-          <p class="text-sm font-semibold text-slate-900">Drop a lab report or prescription here</p>
-          <p class="mt-1 text-[13px] text-slate-500">PDF up to 10 MB · scanned pages are read with OCR</p>
+        <header class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="muted text-[13px]" id="greeting">Good morning</p>
+            <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl" id="user-name">Rafi</h1>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="pill">Wednesday, 3 Dec</span>
+            <button type="button" class="round-btn" aria-label="Notifications" data-toast="3 notifications — all caught up">
+              <span data-i="bell" class="block h-[19px] w-[19px]"></span>
+              <b class="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] animate-pop items-center justify-center rounded-full bg-[var(--alert)] px-1 text-[10px] font-bold text-white">3</b>
+            </button>
+          </div>
+        </header>
+
+        <!-- Streak -->
+        <div class="glass flex items-center gap-3 p-4" id="streak-card">
+          <span class="icon-tile bg-gradient-to-br from-a3 to-[var(--alert)] text-white">
+            <span data-i="flame" class="block h-5 w-5"></span>
+          </span>
+          <div class="min-w-0 flex-1">
+            <p class="text-[17px] font-extrabold tracking-tight"><span id="streak">24</span> day streak</p>
+            <p class="muted text-[13px]">You are on a roll. Keep it going.</p>
+          </div>
+          <button type="button" class="muted px-2 text-xl leading-none hover:text-ink" aria-label="Dismiss streak" id="streak-dismiss">×</button>
         </div>
-        <button type="button" id="upload-demo" class="btn-secondary mt-1">Choose a PDF</button>
-      </div>
 
-      <!-- Human-in-the-loop review -->
-      <div id="review-card" class="card overflow-hidden">
-        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 p-5 sm:p-6">
-          <div class="flex items-start gap-3">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h4M7 21h10a2 2 0 002-2V7.5L14.5 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        <!-- Score + steps -->
+        <div class="grid gap-4 lg:grid-cols-5">
+          <div class="glass p-5 lg:col-span-2">
+            <p class="label">Daily health score</p>
+            <div class="relative mx-auto mt-3 w-full max-w-[210px]">
+              <svg viewBox="0 0 220 220" class="w-full" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="var(--a1)" />
+                    <stop offset=".55" stop-color="var(--a4)" />
+                    <stop offset="1" stop-color="var(--a3)" />
+                  </linearGradient>
+                </defs>
+                <circle cx="110" cy="110" r="92" fill="none" stroke="var(--track)" stroke-width="16" />
+                <circle id="ring-arc" cx="110" cy="110" r="92" fill="none" stroke="url(#ring)" stroke-width="16"
+                  stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578" transform="rotate(-90 110 110)"
+                  style="transition: stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)" />
               </svg>
-            </span>
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <h2 class="text-base font-bold text-slate-900">blood-test-nov.pdf</h2>
-                <span id="review-status" class="badge bg-amber-100 text-amber-800">Needs your review</span>
+              <div class="absolute inset-0 grid place-content-center text-center">
+                <span class="num text-5xl lg:text-[56px]" id="score">0</span>
+                <span class="muted text-[12px]" id="score-msg">out of 100</span>
               </div>
-              <p class="mt-1 text-[13px] text-slate-500">Popular Diagnostic Centre · 28 Nov 2026 · Lab report</p>
             </div>
+            <div class="mt-4 space-y-2.5" id="breakdown"></div>
           </div>
-        </div>
 
-        <div class="grid gap-6 p-5 sm:p-6 lg:grid-cols-5">
-          <!-- Values -->
-          <div class="lg:col-span-3">
-            <h3 class="text-[13px] font-semibold uppercase tracking-wide text-slate-500">Values we found</h3>
-            <div class="mt-3 overflow-x-auto">
-              <table class="w-full text-left text-sm">
-                <thead>
-                  <tr class="border-b border-slate-100 text-[12px] uppercase tracking-wide text-slate-400">
-                    <th class="pb-2 pr-3 font-semibold">Test</th>
-                    <th class="pb-2 pr-3 font-semibold">Your result</th>
-                    <th class="pb-2 pr-3 font-semibold">Normal range</th>
-                    <th class="pb-2 font-semibold">Status</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                  <tr>
-                    <td class="py-3 pr-3 font-medium text-slate-800">HbA1c</td>
-                    <td class="py-3 pr-3">
-                      <input value="7.4 %" class="field w-24" aria-label="HbA1c result" />
-                    </td>
-                    <td class="py-3 pr-3 text-slate-500">4.0 – 5.6 %</td>
-                    <td class="py-3"><span class="badge bg-rose-100 text-rose-700">High</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-3 pr-3 font-medium text-slate-800">Fasting glucose</td>
-                    <td class="py-3 pr-3">
-                      <input value="138 mg/dL" class="field w-28" aria-label="Fasting glucose result" />
-                    </td>
-                    <td class="py-3 pr-3 text-slate-500">70 – 100 mg/dL</td>
-                    <td class="py-3"><span class="badge bg-rose-100 text-rose-700">High</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-3 pr-3 font-medium text-slate-800">Serum creatinine</td>
-                    <td class="py-3 pr-3">
-                      <input value="0.9 mg/dL" class="field w-28" aria-label="Creatinine result" />
-                    </td>
-                    <td class="py-3 pr-3 text-slate-500">0.6 – 1.2 mg/dL</td>
-                    <td class="py-3"><span class="badge bg-emerald-100 text-emerald-700">Normal</span></td>
-                  </tr>
-                  <tr>
-                    <td class="py-3 pr-3 font-medium text-slate-800">Haemoglobin</td>
-                    <td class="py-3 pr-3">
-                      <input value="13.2 g/dL" class="field w-28" aria-label="Haemoglobin result" />
-                    </td>
-                    <td class="py-3 pr-3 text-slate-500">13.0 – 17.0 g/dL</td>
-                    <td class="py-3"><span class="badge bg-emerald-100 text-emerald-700">Normal</span></td>
-                  </tr>
-                </tbody>
-              </table>
+          <div class="glass flex flex-col p-5 lg:col-span-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="icon-tile" style="color: var(--a1)">
+                  <span data-i="steps" class="block h-5 w-5"></span>
+                </span>
+                <div>
+                  <p class="label">Steps &amp; activity</p>
+                  <p class="muted text-[11px]">Daily goal · <span id="steps-goal">8,200</span> steps</p>
+                </div>
+              </div>
+              <span class="pill pill-hot" id="steps-left">2,220 left</span>
             </div>
-          </div>
 
-          <!-- Plain-language summary -->
-          <div class="lg:col-span-2">
-            <h3 class="text-[13px] font-semibold uppercase tracking-wide text-slate-500">In plain words</h3>
-            <div class="mt-3 rounded-xl bg-slate-50 p-4 text-[13px] leading-relaxed text-slate-700">
-              Your blood sugar is higher than the normal range on both tests. HbA1c shows your average sugar over the last three months.
-              Your kidneys and blood count look normal. This is a summary, not a diagnosis — please show these results to your doctor.
-            </div>
-            <h3 class="mt-5 text-[13px] font-semibold uppercase tracking-wide text-slate-500">Medicines found</h3>
-            <ul class="mt-3 space-y-2 text-[13px]">
-              <li class="flex items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2">
-                <span class="font-medium text-slate-800">Metformin 500 mg</span>
-                <span class="text-slate-500">After dinner</span>
-              </li>
-              <li class="flex items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2">
-                <span class="font-medium text-slate-800">Atorvastatin 10 mg</span>
-                <span class="text-slate-500">At night</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Confirm gate -->
-        <div id="confirm-gate" class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/70 px-5 py-4 sm:px-6">
-          <label class="flex cursor-pointer items-start gap-2.5 text-[13px] text-slate-700">
-            <input id="confirm-check" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
-            <span>I checked these values against the original report.</span>
-          </label>
-          <button type="button" id="confirm-btn" class="btn-primary" disabled>Confirm and save</button>
-        </div>
-      </div>
-
-      <!-- Documents -->
-      <div class="card overflow-hidden">
-        <div class="border-b border-slate-100 px-5 py-4 sm:px-6">
-          <h2 class="text-base font-bold text-slate-900">Your documents</h2>
-          <p class="mt-0.5 text-[13px] text-slate-500">Every file you have uploaded, newest first.</p>
-        </div>
-        <ul id="documents-list" class="divide-y divide-slate-100"></ul>
-      </div>
-    </section>
-
-    <!-- ======================= MEDICATIONS ======================= -->
-    <section data-panel-view="medications" class="hidden space-y-6">
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Your medicines</h1>
-        <p class="mt-2 max-w-2xl text-[14px] text-slate-600">
-          These schedules come from your prescription and were confirmed by you on 18 Nov 2026. RxPulse never changes a dose your doctor prescribed.
-        </p>
-      </div>
-
-      <div class="grid gap-4 sm:grid-cols-3">
-        <div class="card p-5">
-          <p class="text-[13px] font-medium text-slate-500">Adherence this week</p>
-          <p class="mt-2 text-2xl font-bold tracking-tight text-slate-900"><span id="meds-adherence">88</span>%</p>
-        </div>
-        <div class="card p-5">
-          <p class="text-[13px] font-medium text-slate-500">Doses taken today</p>
-          <p class="mt-2 text-2xl font-bold tracking-tight text-slate-900"><span id="meds-taken">2</span> <span class="text-base font-medium text-slate-400">of <span id="meds-doses-total">3</span></span></p>
-        </div>
-        <div class="card p-5">
-          <p class="text-[13px] font-medium text-slate-500">Medicines</p>
-          <p class="mt-2 text-2xl font-bold tracking-tight text-slate-900">3 <span class="text-base font-medium text-slate-400">active</span></p>
-        </div>
-      </div>
-
-      <div class="card overflow-hidden">
-        <div class="border-b border-slate-100 px-5 py-4 sm:px-6">
-          <h2 class="text-base font-bold text-slate-900">Today's schedule</h2>
-          <p class="mt-0.5 text-[13px] text-slate-500">Taken, skipped or still waiting — one tap logs it.</p>
-        </div>
-        <div id="meds-list" class="divide-y divide-slate-100"></div>
-      </div>
-
-      <div class="card p-5 sm:p-6">
-        <h2 class="text-base font-bold text-slate-900">How adherence is counted</h2>
-        <p class="mt-1.5 text-[13px] leading-relaxed text-slate-600">
-          A dose counts as taken when you mark it taken on the day. Skipped and missed doses stay in the total, so the percentage shows how many doses you really took.
-          You can print this week's number for your doctor from the dashboard.
-        </p>
-      </div>
-    </section>
-
-    <!-- ======================= DAILY TRACKING ======================= -->
-    <section data-panel-view="lifestyle" class="hidden space-y-6">
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Daily tracking</h1>
-        <p class="mt-2 max-w-2xl text-[14px] text-slate-600">
-          Water, walking and weight — with limits that match your own health profile instead of a generic target.
-        </p>
-      </div>
-
-      <div class="grid gap-4 lg:grid-cols-2">
-        <!-- Water -->
-        <div class="card p-5 sm:p-6">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <h2 class="text-base font-bold text-slate-900">Water today</h2>
-              <p class="mt-0.5 text-[13px] text-slate-500">Your profile sets a limit, not a goal to beat.</p>
-            </div>
-            <span class="icon-tile bg-cyan-50 text-cyan-600">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5S6 10.2 6 14.5a6 6 0 0012 0C18 10.2 12 3.5 12 3.5z" />
-              </svg>
-            </span>
-          </div>
-
-          <p class="mt-5 flex items-baseline gap-1.5">
-            <span id="water-amount" class="text-3xl font-bold tracking-tight text-slate-900">1,250</span>
-            <span class="text-sm font-medium text-slate-400">/ <span id="water-target">1,500</span> mL</span>
-          </p>
-          <div class="mt-3 h-2 w-full rounded-full bg-slate-100">
-            <div id="water-bar" class="h-2 rounded-full bg-cyan-500 transition-all duration-300" style="width: 0%"></div>
-          </div>
-
-          <div class="mt-4 flex flex-wrap gap-2">
-            <button type="button" id="water-add-250" class="btn-secondary">+ 250 mL</button>
-            <button type="button" id="water-add-500" class="btn-secondary">+ 500 mL</button>
-            <button type="button" id="water-reset" class="btn-ghost">Undo</button>
-          </div>
-
-          <div id="water-note" class="mt-4 flex items-start gap-2 rounded-xl bg-amber-50 px-3.5 py-3 text-[12px] leading-relaxed text-amber-900">
-            <svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.5h.01M10.34 3.94l-7.5 12.6A1.9 1.9 0 004.47 19.5h15.06a1.9 1.9 0 001.63-2.96l-7.5-12.6a1.9 1.9 0 00-3.32 0z" />
-            </svg>
-            <span id="water-note-text">Your health profile says you have a heart condition, so your daily fluid limit is 1,500 mL — half of the usual 3,000 mL.</span>
-          </div>
-        </div>
-
-        <!-- Steps -->
-        <div class="card p-5 sm:p-6">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <h2 class="text-base font-bold text-slate-900">Steps today</h2>
-              <p class="mt-0.5 text-[13px] text-slate-500">Added by you, or synced from Google Fit.</p>
-            </div>
-            <span class="icon-tile bg-violet-50 text-violet-600">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 20l6-16 4 10 2-4 4 10" />
-              </svg>
-            </span>
-          </div>
-
-          <p class="mt-5 flex items-baseline gap-1.5">
-            <span id="steps-amount" class="text-3xl font-bold tracking-tight text-slate-900">6,240</span>
-            <span class="text-sm font-medium text-slate-400">/ 8,000</span>
-          </p>
-          <div class="mt-3 h-2 w-full rounded-full bg-slate-100">
-            <div id="steps-bar" class="h-2 rounded-full bg-violet-500 transition-all duration-300" style="width: 0%"></div>
-          </div>
-
-          <div class="mt-4 flex flex-wrap gap-2">
-            <button type="button" id="steps-add-500" class="btn-secondary">+ 500 steps</button>
-            <button type="button" id="steps-add-1000" class="btn-secondary">+ 1,000 steps</button>
-          </div>
-
-          <div class="mt-4 rounded-xl bg-slate-50 px-3.5 py-3 text-[12px] leading-relaxed text-slate-600">
-            A gentle target. After a surgery or with high blood pressure, walking in short sessions is safer than chasing a fixed number.
-          </div>
-        </div>
-      </div>
-
-      <!-- Weight -->
-      <div class="card p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">Weight</h2>
-            <p class="mt-0.5 text-[13px] text-slate-500">Last recorded 1 Dec 2026.</p>
-          </div>
-          <div class="flex items-baseline gap-2">
-            <span class="text-2xl font-bold tracking-tight text-slate-900">68.0 <span class="text-sm font-medium text-slate-400">kg</span></span>
-            <span class="badge bg-emerald-100 text-emerald-700">0.6 kg less than last week</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= SLEEP & SCREEN ======================= -->
-    <section data-panel-view="wellbeing" class="hidden space-y-6">
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Sleep and screen time</h1>
-        <p class="mt-2 max-w-2xl text-[14px] text-slate-600">
-          Two habits that affect each other. Both are added by you or synced from your phone — nothing is guessed.
-        </p>
-      </div>
-
-      <!-- Weekly summary -->
-      <div class="grid gap-4 sm:grid-cols-3">
-        <div class="card p-5">
-          <p class="text-[13px] font-medium text-slate-500">Average sleep</p>
-          <p class="mt-2 text-2xl font-bold tracking-tight text-slate-900"><span id="sleep-average">6h 52m</span></p>
-          <p class="mt-1 text-[12px] text-slate-500">Goal is 7h 30m</p>
-        </div>
-        <div class="card p-5">
-          <p class="text-[13px] font-medium text-slate-500">Average screen time</p>
-          <p class="mt-2 text-2xl font-bold tracking-tight text-slate-900"><span id="screen-average">4h 05m</span></p>
-          <p class="mt-1 text-[12px] text-slate-500">Goal is 3h 00m</p>
-        </div>
-        <div class="card p-5">
-          <p class="text-[13px] font-medium text-slate-500">Nights under 7 hours</p>
-          <p class="mt-2 text-2xl font-bold tracking-tight text-slate-900"><span id="short-nights">4</span> <span class="text-base font-medium text-slate-400">of 7</span></p>
-          <p class="mt-1 text-[12px] text-slate-500">Most were after late scrolling</p>
-        </div>
-      </div>
-
-      <div class="grid gap-4 lg:grid-cols-2">
-        <!-- Sleep -->
-        <div class="card p-5 sm:p-6">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <h2 class="text-base font-bold text-slate-900">Last night</h2>
-              <p class="mt-0.5 text-[13px] text-slate-500">Bedtime 12:10 AM · woke 6:50 AM</p>
-            </div>
-            <span class="icon-tile bg-indigo-50 text-indigo-600">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" />
-              </svg>
-            </span>
-          </div>
-
-          <p class="mt-5 flex flex-wrap items-baseline gap-2">
-            <span id="sleep-total" class="text-3xl font-bold tracking-tight text-slate-900">6h 40m</span>
-            <span id="sleep-delta" class="badge bg-amber-100 text-amber-800">50 min below goal</span>
-          </p>
-          <div class="mt-3 h-2 w-full rounded-full bg-slate-100">
-            <div id="sleep-bar" class="h-2 rounded-full bg-indigo-500 transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <p id="sleep-note" class="mt-2 text-[12px] text-slate-500">Goal 7h 30m · quality: fair</p>
-
-          <div class="mt-4 flex flex-wrap gap-2">
-            <button type="button" id="sleep-add" class="btn-secondary">+ 30 min</button>
-            <button type="button" id="sleep-sub" class="btn-secondary">− 30 min</button>
-          </div>
-
-          <h3 class="mt-6 text-[12px] font-semibold uppercase tracking-wide text-slate-400">This week</h3>
-          <div id="sleep-chart" class="mt-3 flex h-28 items-end justify-between gap-2"></div>
-        </div>
-
-        <!-- Screen time -->
-        <div class="card p-5 sm:p-6">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <h2 class="text-base font-bold text-slate-900">Screen time today</h2>
-              <p class="mt-0.5 text-[13px] text-slate-500">Synced from your phone at 12:40 PM</p>
-            </div>
-            <span class="icon-tile bg-violet-50 text-violet-600">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
-                <path stroke-linecap="round" d="M11 18.5h2" />
-              </svg>
-            </span>
-          </div>
-
-          <p class="mt-5 flex flex-wrap items-baseline gap-2">
-            <span id="screen-total" class="text-3xl font-bold tracking-tight text-slate-900">4h 15m</span>
-            <span id="screen-delta" class="badge bg-rose-100 text-rose-700">1h 15m over goal</span>
-          </p>
-          <div class="mt-3 h-2 w-full rounded-full bg-slate-100">
-            <div id="screen-bar" class="h-2 rounded-full bg-violet-500 transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <p class="mt-2 text-[12px] text-slate-500">Your goal is 3h 00m</p>
-
-          <h3 class="mt-6 text-[12px] font-semibold uppercase tracking-wide text-slate-400">Where it went</h3>
-          <ul id="screen-breakdown" class="mt-3 space-y-3"></ul>
-
-          <div class="mt-4 flex items-start gap-2 rounded-xl bg-amber-50 px-3.5 py-3 text-[12px] leading-relaxed text-amber-900">
-            <svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 1.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span>45 minutes were used after 11 PM. Late scrolling is the main reason you slept 6h 40m last night.</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="card p-5 sm:p-6">
-        <h2 class="text-base font-bold text-slate-900">One small change</h2>
-        <p class="mt-1.5 max-w-3xl text-[13px] leading-relaxed text-slate-600">
-          Putting the phone down 30 minutes earlier on the nights you are above your screen goal would bring you close to 7h 30m of sleep.
-          RxPulse only points this out — it does not change any medicine or health advice.
-        </p>
-      </div>
-    </section>
-
-    <!-- ======================= PROFILE ======================= -->
-    <section data-panel-view="profile" class="hidden space-y-6">
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Health profile</h1>
-        <p class="mt-2 max-w-2xl text-[14px] text-slate-600">
-          This is the information doctors and the report reader use to make sense of your results.
-        </p>
-      </div>
-
-      <div class="card p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-base font-bold text-slate-900">Your details</h2>
-          <span class="badge bg-slate-100 text-slate-600">Entered by you</span>
-        </div>
-        <dl class="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-          <div>
-            <dt class="text-[12px] font-medium uppercase tracking-wide text-slate-400">Full name</dt>
-            <dd class="mt-1 text-sm font-medium text-slate-800">Kashif Rahmotullah Tashin</dd>
-          </div>
-          <div>
-            <dt class="text-[12px] font-medium uppercase tracking-wide text-slate-400">Age</dt>
-            <dd class="mt-1 text-sm font-medium text-slate-800">23 years</dd>
-          </div>
-          <div>
-            <dt class="text-[12px] font-medium uppercase tracking-wide text-slate-400">Blood group</dt>
-            <dd class="mt-1 text-sm font-medium text-slate-800">B positive</dd>
-          </div>
-          <div>
-            <dt class="text-[12px] font-medium uppercase tracking-wide text-slate-400">Height</dt>
-            <dd class="mt-1 text-sm font-medium text-slate-800">175 cm</dd>
-          </div>
-          <div>
-            <dt class="text-[12px] font-medium uppercase tracking-wide text-slate-400">Weight</dt>
-            <dd class="mt-1 text-sm font-medium text-slate-800">68 kg</dd>
-          </div>
-          <div>
-            <dt class="text-[12px] font-medium uppercase tracking-wide text-slate-400">Phone</dt>
-            <dd class="mt-1 text-sm font-medium text-slate-800">+880 17XX-XXX 214</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="grid gap-4 lg:grid-cols-2">
-        <div class="card p-5 sm:p-6">
-          <h2 class="text-base font-bold text-slate-900">Allergies</h2>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <span class="badge bg-rose-50 px-2.5 py-1 text-rose-700">Penicillin</span>
-            <span class="badge bg-rose-50 px-2.5 py-1 text-rose-700">Dust</span>
-          </div>
-          <h2 class="mt-6 text-base font-bold text-slate-900">Health conditions</h2>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <span class="badge bg-sky-50 px-2.5 py-1 text-sky-700">Mild asthma</span>
-            <span class="badge bg-sky-50 px-2.5 py-1 text-sky-700">Fluid restriction, 1,500 mL per day</span>
-          </div>
-        </div>
-
-        <div class="card p-5 sm:p-6">
-          <h2 class="text-base font-bold text-slate-900">Past surgeries</h2>
-          <ul class="mt-3 space-y-3">
-            <li class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div class="mt-6 flex items-end gap-4">
               <div>
-                <p class="text-sm font-medium text-slate-800">Appendectomy</p>
-                <p class="text-[12px] text-slate-500">Square Hospital, Dhaka</p>
+                <p class="num text-5xl lg:text-6xl" id="steps-value">0</p>
+                <p class="muted mt-1 text-[13px]">steps today</p>
               </div>
-              <span class="text-[12px] text-slate-400">Mar 2018</span>
-            </li>
-          </ul>
-          <h2 class="mt-6 text-base font-bold text-slate-900">Emergency contact</h2>
-          <p class="mt-2 text-sm font-medium text-slate-800">Md Yousuf Mollah <span class="font-normal text-slate-500">· Father</span></p>
-          <p class="text-[13px] text-slate-600">+880 17XX-XXX 903</p>
-        </div>
-      </div>
+              <svg viewBox="0 0 180 64" class="ml-auto hidden h-16 w-40 sm:block" aria-hidden="true">
+                <path d="M0 44 C20 8, 38 8, 58 34 S98 66, 118 30 S160 4, 180 30" fill="none" stroke="var(--a3)" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
+            </div>
 
-      <div class="card p-5 sm:p-6">
-        <h2 class="text-base font-bold text-slate-900">Where your data comes from</h2>
-        <p class="mt-1.5 text-[13px] text-slate-600">Every value in RxPulse is labelled, so you always know if a person or the AI put it there.</p>
-        <div class="mt-4 flex flex-wrap gap-3 text-[12px]">
-          <span class="badge bg-slate-100 px-2.5 py-1 text-slate-600">Entered by you</span>
-          <span class="badge bg-amber-100 px-2.5 py-1 text-amber-800">Read by AI, not saved yet</span>
-          <span class="badge bg-emerald-100 px-2.5 py-1 text-emerald-700">Checked and saved by you</span>
-        </div>
-      </div>
-    </section>
-  </main>
+            <div class="track mt-4 h-2.5"><i id="steps-bar" data-w="0"></i></div>
 
-  <!-- ============================ TOAST ============================ -->
-  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-3 rounded-xl bg-slate-900 px-4 py-2.5 text-[13px] font-medium text-white opacity-0 shadow-lg transition-all duration-200">
-    <span id="toast-text">Saved</span>
+            <div class="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-[var(--track)] p-3">
+              <div>
+                <p class="muted text-[11px]">Distance</p>
+                <p class="num text-sm">4.3 km</p>
+              </div>
+              <div>
+                <p class="muted text-[11px]">Active</p>
+                <p class="num text-sm">1h 12m</p>
+              </div>
+              <div>
+                <p class="muted text-[11px]">Burned</p>
+                <p class="num text-sm">286 kcal</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Water + sleep -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="glass p-5">
+            <span class="icon-tile" style="color: var(--a2)">
+              <span data-i="drop" class="block h-5 w-5"></span>
+            </span>
+            <p class="num mt-4 text-4xl" id="water-value">0</p>
+            <p class="muted text-[13px]">ml of <span id="water-goal">2,500</span></p>
+            <div class="track mt-3 h-2"><i id="water-bar" data-w="0"></i></div>
+            <button type="button" class="chip mt-4 w-full justify-center" id="water-add">+ 250 ml</button>
+          </div>
+
+          <div class="glass p-5">
+            <span class="icon-tile" style="color: var(--a4)">
+              <span data-i="moon" class="block h-5 w-5"></span>
+            </span>
+            <p class="num mt-4 text-4xl" id="sleep-total">6h 50m</p>
+            <p class="muted text-[13px]">sleep last night · goal <span id="sleep-goal">7h 30m</span></p>
+            <div class="mt-4 flex h-10 items-end gap-[3px]" id="sleep-stages"></div>
+            <p class="muted mt-1.5 text-[10px]">Awake · REM · Core · Deep</p>
+          </div>
+        </div>
+
+        <!-- Calories + screen time -->
+        <div class="grid gap-4 lg:grid-cols-3">
+          <div class="glass p-5 lg:col-span-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="icon-tile" style="color: var(--a3)">
+                  <span data-i="flame" class="block h-5 w-5"></span>
+                </span>
+                <div>
+                  <p class="label">Calories</p>
+                  <p class="muted text-[11px]">Eaten of <span id="cal-goal">2,200</span> kcal</p>
+                </div>
+              </div>
+              <span class="pill" id="cal-left">1,480 left</span>
+            </div>
+
+            <div class="relative mx-auto mt-3 w-full max-w-[260px]">
+              <svg viewBox="0 0 240 134" class="w-full" aria-hidden="true">
+                <path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="var(--track)" stroke-width="18" stroke-linecap="round" />
+                <path id="cal-arc" pathLength="1" d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="var(--a3)" stroke-width="18"
+                  stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"
+                  style="transition: stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)" />
+              </svg>
+              <div class="absolute inset-x-0 bottom-1 text-center">
+                <p class="num text-4xl" id="cal-value">0</p>
+                <p class="muted text-[13px]">kcal today</p>
+              </div>
+            </div>
+
+            <div class="mt-3 grid grid-cols-3 gap-2.5" id="macros"></div>
+          </div>
+
+          <div class="glass-dark p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="icon-tile bg-white/15 text-white">
+                  <span data-i="clock" class="block h-5 w-5"></span>
+                </span>
+                <div>
+                  <p class="text-sm font-bold">Screen time</p>
+                  <p class="text-[11px] text-white/70">From Digital Wellbeing</p>
+                </div>
+              </div>
+              <p class="num text-2xl" id="screen-total">3h 40m</p>
+            </div>
+            <div class="mt-5 flex h-12 items-end gap-[5px]" id="screen-bars"></div>
+            <div class="mt-4 flex flex-wrap gap-1.5" id="screen-apps"></div>
+          </div>
+        </div>
+
+        <!-- Missing dinner -->
+        <div class="glass border-dashed p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-sm font-bold">Dinner not logged</p>
+            <span class="pill">After 8:30 PM</span>
+          </div>
+          <p class="muted mt-1.5 text-[13px]">Forgot dinner? Write what you ate and Thynk estimates it.</p>
+          <textarea class="field mt-3" rows="2" placeholder="e.g. 2 atta rotis, 1 bowl dal, 1 piece fried rui fish"></textarea>
+          <button type="button" class="btn mt-3 w-full sm:w-auto" data-toast="Meal estimation needs the AI backend — demo only">Estimate and log</button>
+        </div>
+      </section>
+
+      <!-- ================================ MEALS ================================ -->
+      <section data-panel-view="meals" class="hidden space-y-4">
+        <header>
+          <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Meals &amp; AI</h1>
+          <p class="muted mt-1 text-sm">Scan a plate or search a food</p>
+        </header>
+
+        <div class="glass-dark p-5">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="text-lg font-extrabold tracking-tight">Scan your meal</p>
+              <p class="mt-1 text-[13px] text-white/75">Snap a photo. We detect food and portion size.</p>
+            </div>
+            <span class="icon-tile bg-white/15 text-white">
+              <span data-i="camera" class="block h-5 w-5"></span>
+            </span>
+          </div>
+          <button type="button" class="btn mt-4 w-full bg-white text-[#14213d] shadow-none sm:w-auto" data-toast="The camera opens in the Android build">Open camera</button>
+        </div>
+
+        <div class="glass p-4 sm:p-5">
+          <label class="label" for="food-q">Search food</label>
+          <input class="field mt-2" id="food-q" placeholder="rui, dal, roti, biryani…" />
+          <div class="mt-3 space-y-2" id="food-results"></div>
+        </div>
+
+        <div class="glass p-5">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="text-base font-bold">Today</h2>
+            <span class="pill" id="meal-kcal">720 kcal</span>
+          </div>
+          <div class="mt-3 space-y-2" id="meal-log"></div>
+        </div>
+      </section>
+
+      <!-- ============================== HEALTH ================================ -->
+      <section data-panel-view="health" class="hidden space-y-4">
+        <header>
+          <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Health &amp; Meds</h1>
+          <p class="muted mt-1 text-sm">Medicines, prescriptions and your coach</p>
+        </header>
+
+        <div class="grid gap-4 lg:grid-cols-2">
+          <div class="space-y-2.5">
+            <h2 class="px-1 text-base font-bold">Today's medicines</h2>
+            <div class="space-y-2" id="meds-list"></div>
+
+            <div class="glass flex items-center gap-3 p-4">
+              <span class="icon-tile" style="color: var(--a2)">
+                <span data-i="doc" class="block h-5 w-5"></span>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-bold">Upload prescription</p>
+                <p class="muted text-[12px]">AI reads medicines and lab values</p>
+              </div>
+              <button type="button" class="chip" data-toast="Upload is handled by the AI backend — demo only">Upload</button>
+            </div>
+          </div>
+
+          <div class="glass p-5">
+            <div class="text-center">
+              <div class="mx-auto w-[110px]" id="coach-blob" data-blob></div>
+              <h2 class="mt-1 text-xl font-extrabold tracking-tight" id="coach-name">Jessica</h2>
+              <p class="muted text-[13px]">Kind support through life's everyday moments</p>
+              <div class="mt-2 flex flex-wrap justify-center gap-1.5">
+                <span class="pill">Friendly</span>
+                <span class="pill">Empathetic</span>
+                <span class="pill">Relaxed</span>
+              </div>
+            </div>
+
+            <div class="mt-4 flex max-h-[260px] flex-col gap-2 overflow-y-auto pr-1" id="chat-log"></div>
+
+            <div class="mt-3 flex items-center gap-2">
+              <input class="field" id="chat-input" placeholder="Ask about diet, workouts, recovery" />
+              <button type="button" class="btn h-12 w-12 shrink-0 rounded-full p-0" id="chat-send" aria-label="Send message">
+                <span data-i="send" class="block h-5 w-5"></span>
+              </button>
+            </div>
+
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <button type="button" class="chip" data-ask="How can I reach my step goal?">Step goal</button>
+              <button type="button" class="chip" data-ask="What should I eat tonight?">Dinner idea</button>
+              <button type="button" class="chip" data-ask="Why is my sleep short?">Sleep</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ LEADERBOARD ============================= -->
+      <section data-panel-view="leaderboard" class="hidden space-y-4">
+        <header>
+          <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Leaderboard</h1>
+          <p class="muted mt-1 text-sm">Family step challenge</p>
+        </header>
+
+        <div class="glass-dark p-5">
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-lg font-extrabold tracking-tight">Walk to the Sea</p>
+            <span class="pill bg-white/15 text-white">3 days left</span>
+          </div>
+          <p class="mt-1 text-[12px] text-white/70">First to 50,000 steps this week wins.</p>
+          <div class="track mt-4 h-3 bg-white/15"><i id="challenge-bar" data-w="0" style="background: linear-gradient(90deg,#34d399,#7dd3fc)"></i></div>
+          <div class="mt-2 flex items-center justify-between text-[12px]">
+            <span id="challenge-text">Ayesha leads with 38,420 of 50,000</span>
+            <span class="text-white/70">50,000</span>
+          </div>
+        </div>
+
+        <div class="grid gap-4 lg:grid-cols-5">
+          <div class="glass p-5 lg:col-span-3">
+            <div class="seg" id="range">
+              <button type="button" class="seg-on" data-range="today">Today</button>
+              <button type="button" data-range="week">Week</button>
+              <button type="button" data-range="month">Month</button>
+            </div>
+            <div class="mt-6 flex h-48 items-end justify-center gap-2" id="podium"></div>
+            <div class="mt-5 space-y-1.5" id="board-list"></div>
+          </div>
+
+          <div class="glass p-5 lg:col-span-2">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="label">Weekly status</p>
+                <p class="num mt-2 text-3xl"><span id="week-points">0</span> <span class="muted text-sm font-semibold">points</span></p>
+              </div>
+              <span class="pill pill-good">+12%</span>
+            </div>
+            <div class="mt-6 flex h-32 items-end gap-2" id="week-bars"></div>
+            <p class="muted mt-3 text-[12px] leading-relaxed">Your best day was Saturday. Two more evening walks this week keeps you ahead of Imran.</p>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
+
+  <!-- ========================== BOTTOM NAV (mobile) ========================== -->
+  <nav class="fixed inset-x-0 bottom-0 z-40 px-3 pb-3 lg:hidden" aria-label="Main mobile">
+    <div class="nav-shell mx-auto flex max-w-md items-center justify-around rounded-3xl px-2 py-2">
+      <button type="button" data-panel="home" class="tab tab-active">
+        <span data-i="home" class="block h-[22px] w-[22px]"></span>Home
+      </button>
+      <button type="button" data-panel="meals" class="tab">
+        <span data-i="bowl" class="block h-[22px] w-[22px]"></span>Meals
+      </button>
+      <button type="button" data-panel="health" class="tab">
+        <span data-i="heart" class="block h-[22px] w-[22px]"></span>Health
+      </button>
+      <button type="button" data-panel="leaderboard" class="tab">
+        <span data-i="trophy" class="block h-[22px] w-[22px]"></span>Board
+      </button>
+    </div>
+  </nav>
+  </div><!-- /#app-shell -->
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./js/data.js"></script>
   <script src="./js/app.js"></script>

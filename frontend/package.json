@@ -1,15 +1,13 @@
 {
-  "name": "rxpulse-frontend",
+  "name": "thynk-web",
   "private": true,
   "version": "1.0.0",
-  "description": "RxPulse Family Health & Multi-Agent Control Center (HTML + Tailwind CSS)",
+  "description": "Thynk AI design, rebuilt as a responsive web + mobile frontend in Tailwind CSS",
   "scripts": {
-    "dev": "npx tailwindcss -i ./css/input.css -o ./css/output.css --watch",
-    "build": "npx tailwindcss -i ./css/input.css -o ./css/output.css --minify"
+    "build": "tailwindcss -i ./css/input.css -o ./css/output.css --minify",
+    "dev": "tailwindcss -i ./css/input.css -o ./css/output.css --watch"
   },
   "devDependencies": {
-    "autoprefixer": "^10.4.16",
-    "postcss": "^8.4.32",
-    "tailwindcss": "^3.4.0"
+    "tailwindcss": "^3.4.17"
   }
 }

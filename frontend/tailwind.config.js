@@ -1,29 +1,47 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    './index.html',
-    './js/**/*.js',
-  ],
+  content: ['./index.html', './js/**/*.js'],
   theme: {
     extend: {
-      colors: {
-        brand: {
-          50: '#ECFDF7',
-          100: '#D3F8E8',
-          200: '#A9EFD3',
-          300: '#71E0B8',
-          400: '#37C999',
-          500: '#16A87C',
-          600: '#0B8563',
-          700: '#0B6A51',
-          800: '#0C5543',
-          900: '#0B4638',
-        },
-      },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
       },
-    },
+      colors: {
+        ink: 'var(--ink)',
+        muted: 'var(--mute)',
+        a1: 'var(--a1)',
+        a2: 'var(--a2)',
+        a3: 'var(--a3)',
+        a4: 'var(--a4)',
+        good: 'var(--good)',
+        alert: 'var(--alert)'
+      },
+      borderRadius: {
+        '3xl': '1.5rem',
+        '4xl': '2rem'
+      },
+      boxShadow: {
+        glass: 'var(--shadow)',
+        lift: '0 18px 40px var(--glow), var(--shadow)'
+      },
+      keyframes: {
+        rise: {
+          from: { opacity: '0', transform: 'translateY(16px)' },
+          to: { opacity: '1', transform: 'none' }
+        },
+        float: {
+          '50%': { transform: 'translateY(-6px)' }
+        },
+        pop: {
+          '50%': { transform: 'scale(1.12)' }
+        }
+      },
+      animation: {
+        rise: 'rise .5s cubic-bezier(.2,.8,.2,1) both',
+        float: 'float 4.5s ease-in-out infinite',
+        pop: 'pop 2s ease-in-out infinite'
+      }
+    }
   },
-  plugins: [],
+  plugins: []
 };
