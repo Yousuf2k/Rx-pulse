@@ -1,0 +1,17 @@
+{
+  "name": "thynk-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Thynk AI backend — accounts, tracking logs, meal estimation, uploads and live sync",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

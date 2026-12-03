@@ -512,3 +512,17 @@
     transition: none !important;
   }
 }
+
+/* modal dialog used by the quick-log flows */
+dialog.app-modal {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  width: min(28rem, 92vw);
+  max-width: 92vw;
+}
+
+dialog.app-modal::backdrop {
+  background: rgba(9, 18, 32, 0.45);
+  backdrop-filter: blur(4px);
+}

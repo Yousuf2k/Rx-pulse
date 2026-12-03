@@ -209,6 +209,13 @@
     var stepBar = $('#steps-bar');
     if (stepBar) stepBar.dataset.w = String(Math.round(stepPct * 100));
 
+    var distance = $('#steps-distance');
+    if (distance && data.steps.distance) distance.textContent = data.steps.distance;
+    var active = $('#steps-active');
+    if (active && data.steps.active) active.textContent = data.steps.active;
+    var burned = $('#steps-burned');
+    if (burned && data.steps.burned != null) burned.textContent = fmt(data.steps.burned) + ' kcal';
+
     renderWater();
     renderSleep();
     renderCalories();
@@ -276,6 +283,10 @@
   }
 
   $('#water-add')?.addEventListener('click', function () {
+    if (MODE === 'live') {
+      logQuick({ kind: 'water', amount: 250 }, '250 ml logged');
+      return;
+    }
     if (data.water.current >= data.water.goal) {
       toast('Water goal reached for today');
       return;
@@ -315,10 +326,14 @@
     if (pill) pill.textContent = fmt(total) + ' kcal';
 
     log.innerHTML = data.meals.map(function (m) {
+      var photo = m.photo
+        ? '<img src="' + m.photo + '" alt="" class="mt-1.5 h-16 w-16 rounded-xl object-cover" />'
+        : '';
       return '<div class="flex items-start justify-between gap-3 rounded-2xl bg-[var(--track)] px-3 py-2.5">' +
         '<div>' +
           '<p class="label">' + m.tag + '</p>' +
           '<p class="text-[13px] font-semibold">' + m.name + '</p>' +
+          photo +
         '</div>' +
         '<span class="num text-[13px] shrink-0">' + fmt(m.kcal) + '</span>' +
       '</div>';
@@ -330,6 +345,17 @@
   $('#food-results')?.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-food]');
     if (!btn) return;
+
+    if (MODE === 'live') {
+      API.meal({ name: btn.dataset.name, kcal: Number(btn.dataset.food) })
+        .then(function (res) {
+          applyState(res.state);
+          toast(btn.dataset.name + ' logged · ' + fmt(res.meal.kcal) + ' kcal');
+        })
+        .catch(function (error) { toast(error.message); });
+      return;
+    }
+
     data.meals.push({ tag: 'LATEST', name: btn.dataset.name, kcal: Number(btn.dataset.food) });
     data.calories.eaten += Number(btn.dataset.food);
     renderMeals();
@@ -342,7 +368,17 @@
   function renderMeds() {
     var list = $('#meds-list');
     if (!list) return;
-    list.innerHTML = data.meds.map(function (m, i) {
+
+    var meds = data.meds || [];
+    if (!meds.length) {
+      list.innerHTML = '<div class="glass p-4">' +
+        '<p class="text-sm font-bold">No medicines yet</p>' +
+        '<p class="muted mt-1 text-[12px]">Add one with “+ Add”, or upload a prescription and Thynk lists what it reads.</p>' +
+        '</div>';
+      return;
+    }
+
+    list.innerHTML = meds.map(function (m, i) {
       var done = m.taken;
       return '<div class="glass flex items-center gap-3 p-3.5">' +
         '<span class="icon-tile" style="color:' + (done ? 'var(--good)' : 'var(--a4)') + '"><span data-i="pill" class="block h-5 w-5"></span></span>' +
@@ -361,7 +397,19 @@
   $('#meds-list')?.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-med]');
     if (!btn) return;
-    var med = data.meds[Number(btn.dataset.med)];
+    var med = (data.meds || [])[Number(btn.dataset.med)];
+    if (!med) return;
+
+    if (MODE === 'live') {
+      API.toggleMed(med.id, !med.taken)
+        .then(function (res) {
+          applyState(res.state);
+          toast(med.name + (med.taken ? ' marked not taken' : ' marked taken'));
+        })
+        .catch(function (error) { toast(error.message); });
+      return;
+    }
+
     med.taken = !med.taken;
     renderMeds();
     toast(med.taken ? med.name + ' marked taken' : med.name + ' marked not taken');
@@ -485,6 +533,472 @@
       RANGE = btn.dataset.range;
       $$('[data-range]').forEach(function (b) { b.classList.toggle('seg-on', b === btn); });
       renderBoard();
+    });
+  });
+
+  /* ------------------------------ server sync ----------------------------- */
+
+  var MODE = 'demo';
+  var modalConfig = null;
+  var unsubscribe = null;
+
+  function requireLive() {
+    if (MODE === 'live') return true;
+    toast('Demo mode — run “node server/index.js” to save this');
+    return false;
+  }
+
+  function setModeNote() {
+    var note = document.getElementById('mode-note');
+    if (note) {
+      note.textContent = MODE === 'live'
+        ? 'Connected · everything you log is saved'
+        : 'Demo mode · start the server to save your logs';
+    }
+  }
+
+  function prefillProfile(profile) {
+    if (!profile) return;
+    var fields = { 'ob-age': profile.age, 'ob-height': profile.height, 'ob-weight': profile.weight, 'ob-target': profile.target };
+    Object.keys(fields).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && fields[id]) el.value = fields[id];
+    });
+  }
+
+  function showDashboard() {
+    var welcome = document.getElementById('welcome');
+    if (welcome) welcome.classList.add('hidden');
+    var shell = document.getElementById('app-shell');
+    if (shell) shell.classList.remove('hidden');
+    switchPanel('home');
+    renderHome();
+    growBars();
+    subscribeLive();
+  }
+
+  function subscribeLive() {
+    if (MODE !== 'live' || unsubscribe || !window.API) return;
+    unsubscribe = API.subscribe(function (next) {
+      if (MODE === 'live') applyState(next);
+    });
+  }
+
+  function applyState(state) {
+    if (!state) return;
+
+    data = state;
+    window.THYNK = state;
+
+    companion = Number(state.user.companion) || 0;
+    PROFILE.name = state.user.name || 'Friend';
+    if (state.profile) {
+      if (state.profile.age) PROFILE.age = state.profile.age;
+      if (state.profile.height) PROFILE.height = state.profile.height;
+      if (state.profile.weight) PROFILE.weight = state.profile.weight;
+      if (state.profile.target) PROFILE.target = state.profile.target;
+      if (state.profile.gender) PROFILE.gender = state.profile.gender;
+    }
+    if (state.user.conditions && state.user.conditions.length) PROFILE.conditions = state.user.conditions;
+    if (state.user.goal) PROFILE.goal = state.user.goal;
+
+    var coach = CHARS[companion] || CHARS[0];
+    var nameEl = $('#user-name');
+    if (nameEl) nameEl.textContent = data.user.name;
+    var avatar = $('#avatar-initial');
+    if (avatar) avatar.textContent = (data.user.name || '?').charAt(0).toUpperCase();
+    var coachName = $('#coach-name');
+    if (coachName) coachName.textContent = coach.name;
+    var coachBlob = $('#coach-blob');
+    if (coachBlob) coachBlob.innerHTML = blob(companion);
+    var emailEl = $('#account-email');
+    if (emailEl) emailEl.textContent = data.user.email || '';
+
+    renderAll();
+  }
+
+  function renderAll() {
+    renderHome();
+    renderFoods($('#food-q') ? $('#food-q').value : '');
+    renderMeals();
+    renderMeds();
+    renderBoard();
+    growBars();
+
+    var dinner = document.getElementById('dinner-card');
+    if (dinner) {
+      var logged = (data.meals || []).some(function (meal) { return meal.tag === 'DINNER'; });
+      dinner.classList.toggle('hidden', logged);
+    }
+  }
+
+  async function boot() {
+    if (!window.API) {
+      setModeNote();
+      return;
+    }
+
+    var result = await API.boot();
+    MODE = result && result.live ? 'live' : 'demo';
+    setModeNote();
+
+    if (MODE !== 'live') return;
+    if (!result.state) {
+      showStep(-1);
+      return;
+    }
+    enterApp(result.state, false);
+  }
+
+  function enterApp(state, fresh) {
+    if (!state) {
+      showStep(-1);
+      return;
+    }
+
+    if (state.onboarded) {
+      applyState(state);
+      showDashboard();
+    } else {
+      prefillProfile(state.profile);
+      showStep(0);
+    }
+
+    if (fresh) toast('Account created — tell us about you');
+  }
+
+  async function authenticate(kind) {
+    var email = (document.getElementById('login-email').value || '').trim();
+    var password = document.getElementById('login-pass').value || '';
+    var button = document.getElementById(kind === 'signup' ? 'create-btn' : 'login-btn');
+
+    if (MODE !== 'live') {
+      showStep(0);
+      return;
+    }
+    if (!email || !password) {
+      toast('Enter your email and password');
+      return;
+    }
+
+    if (button) button.disabled = true;
+    try {
+      var res = kind === 'signup' ? await API.signup(email, password) : await API.login(email, password);
+      enterApp(res.state, kind === 'signup');
+    } catch (error) {
+      toast(error.message);
+    }
+    if (button) button.disabled = false;
+  }
+
+  function logQuick(body, message) {
+    if (!requireLive()) return Promise.resolve();
+    return API.log(body)
+      .then(function (res) {
+        applyState(res.state);
+        if (message) toast(message);
+      })
+      .catch(function (error) { toast(error.message); });
+  }
+
+  /* --------------------------------- modal -------------------------------- */
+
+  function fieldMarkup(field) {
+    var id = 'mf-' + field.key;
+    var label = '<label class="label" for="' + id + '">' + field.label + '</label>';
+    var value = field.value == null ? '' : field.value;
+    var placeholder = field.placeholder || '';
+    var input;
+
+    if (field.type === 'textarea') {
+      input = '<textarea class="field mt-1.5" id="' + id + '" rows="3" placeholder="' + placeholder + '">' + value + '</textarea>';
+    } else if (field.type === 'select') {
+      input = '<select class="field mt-1.5" id="' + id + '">' + field.options.map(function (option) {
+        return '<option' + (option === value ? ' selected' : '') + '>' + option + '</option>';
+      }).join('') + '</select>';
+    } else {
+      input = '<input class="field mt-1.5" id="' + id + '" type="' + (field.type || 'text') + '" value="' + value + '"' +
+        ' placeholder="' + placeholder + '"' +
+        (field.min != null ? ' min="' + field.min + '"' : '') +
+        (field.max != null ? ' max="' + field.max + '"' : '') +
+        (field.step != null ? ' step="' + field.step + '"' : '') +
+        (field.inputmode ? ' inputmode="' + field.inputmode + '"' : '') + ' />';
+    }
+    return '<div>' + label + input + '</div>';
+  }
+
+  function openModal(config) {
+    var modal = document.getElementById('log-modal');
+    if (!modal) return;
+    modalConfig = config;
+
+    document.getElementById('modal-title').textContent = config.title || 'Log';
+    document.getElementById('modal-sub').textContent = config.sub || '';
+
+    var photo = document.getElementById('modal-photo');
+    if (config.photo) {
+      photo.src = config.photo;
+      photo.classList.remove('hidden');
+    } else {
+      photo.removeAttribute('src');
+      photo.classList.add('hidden');
+    }
+
+    var fields = document.getElementById('modal-fields');
+    fields.innerHTML = (config.fields || []).map(fieldMarkup).join('');
+
+    modal.showModal();
+    var first = fields.querySelector('input, textarea, select');
+    if (first) setTimeout(function () { first.focus(); }, 60);
+  }
+
+  function readModal() {
+    var values = {};
+    if (!modalConfig) return values;
+    (modalConfig.fields || []).forEach(function (field) {
+      var el = document.getElementById('mf-' + field.key);
+      values[field.key] = el ? el.value.trim() : '';
+    });
+    return values;
+  }
+
+  function closeModal() {
+    var modal = document.getElementById('log-modal');
+    if (modal) modal.close();
+    modalConfig = null;
+  }
+
+  document.getElementById('modal-cancel')?.addEventListener('click', closeModal);
+
+  document.getElementById('modal-save')?.addEventListener('click', async function () {
+    if (!modalConfig) return;
+
+    var values = readModal();
+    if (modalConfig.validate) {
+      var problem = modalConfig.validate(values);
+      if (problem) {
+        toast(problem);
+        return;
+      }
+    }
+
+    var button = document.getElementById('modal-save');
+    var label = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Saving…';
+
+    try {
+      await modalConfig.submit(values);
+      closeModal();
+    } catch (error) {
+      toast(error.message || 'Could not save that');
+    }
+
+    button.disabled = false;
+    button.textContent = label;
+  });
+
+  /* ------------------------------ quick logs ------------------------------ */
+
+  function prettyTime(value) {
+    if (!value) return 'Anytime';
+    var parts = value.split(':');
+    var hours = Number(parts[0]);
+    var minutes = parts[1] || '00';
+    return (hours % 12 || 12) + ':' + minutes + ' ' + (hours >= 12 ? 'PM' : 'AM');
+  }
+
+  document.getElementById('steps-log')?.addEventListener('click', function () {
+    if (!requireLive()) return;
+    openModal({
+      title: 'Log steps',
+      sub: 'Add what you have walked since the last entry.',
+      fields: [{ key: 'amount', label: 'Steps to add', type: 'number', value: 1000, min: 1, max: 40000, step: 100 }],
+      validate: function (values) { return Number(values.amount) > 0 ? '' : 'Enter a step count'; },
+      submit: async function (values) {
+        var res = await API.log({ kind: 'steps', amount: Number(values.amount) });
+        applyState(res.state);
+        toast(fmt(Number(values.amount)) + ' steps logged');
+      }
+    });
+  });
+
+  document.getElementById('sleep-log')?.addEventListener('click', function () {
+    if (!requireLive()) return;
+    openModal({
+      title: 'Log last night',
+      sub: 'Total time asleep, awake spells included.',
+      fields: [
+        { key: 'hours', label: 'Hours', type: 'number', value: 7, min: 0, max: 24 },
+        { key: 'minutes', label: 'Minutes', type: 'number', value: 30, min: 0, max: 59, step: 5 }
+      ],
+      validate: function (values) {
+        return Number(values.hours) + Number(values.minutes) > 0 ? '' : 'Enter how long you slept';
+      },
+      submit: async function (values) {
+        var minutes = Number(values.hours) * 60 + Number(values.minutes);
+        var res = await API.log({ kind: 'sleep', amount: minutes });
+        applyState(res.state);
+        toast('Sleep logged · ' + values.hours + 'h ' + values.minutes + 'm');
+      }
+    });
+  });
+
+  document.getElementById('screen-log')?.addEventListener('click', function () {
+    if (!requireLive()) return;
+    openModal({
+      title: 'Add screen time',
+      sub: 'Add the time you spent on screens today.',
+      fields: [
+        { key: 'hours', label: 'Hours', type: 'number', value: 1, min: 0, max: 24 },
+        { key: 'minutes', label: 'Minutes', type: 'number', value: 0, min: 0, max: 59, step: 5 }
+      ],
+      validate: function (values) {
+        return Number(values.hours) + Number(values.minutes) > 0 ? '' : 'Enter the screen time to add';
+      },
+      submit: async function (values) {
+        var minutes = Number(values.hours) * 60 + Number(values.minutes);
+        var res = await API.log({ kind: 'screen', amount: minutes });
+        applyState(res.state);
+        toast('Screen time added · ' + values.hours + 'h ' + values.minutes + 'm');
+      }
+    });
+  });
+
+  document.getElementById('med-add')?.addEventListener('click', function () {
+    if (!requireLive()) return;
+    openModal({
+      title: 'Add medicine',
+      sub: 'It joins today’s checklist with a reminder time.',
+      fields: [
+        { key: 'name', label: 'Medicine', type: 'text', placeholder: 'Metformin 500 mg' },
+        { key: 'dose', label: 'Dose', type: 'text', placeholder: '1 tablet' },
+        { key: 'time', label: 'Time', type: 'time', value: '08:00' },
+        { key: 'rule', label: 'When', type: 'select', value: 'After meal', options: ['After meal', 'Before meal', 'With meal', 'Anytime'] }
+      ],
+      validate: function (values) { return values.name ? '' : 'Add the medicine name'; },
+      submit: async function (values) {
+        var res = await API.addMed({
+          name: values.name,
+          dose: values.dose,
+          time: prettyTime(values.time),
+          rule: values.rule
+        });
+        applyState(res.state);
+        toast(values.name + ' added');
+      }
+    });
+  });
+
+  /* -------------------------------- uploads -------------------------------- */
+
+  function prepareImage(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+
+      reader.onerror = function () { reject(new Error('Could not read that file')); };
+      reader.onload = function () {
+        if (!/^image\//.test(file.type)) {
+          resolve(reader.result);
+          return;
+        }
+
+        var img = new Image();
+        img.onerror = function () { reject(new Error('That image could not be opened')); };
+        img.onload = function () {
+          var scale = Math.min(1, 1000 / Math.max(img.width, img.height));
+          var canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function pickFile(id) {
+    var input = document.getElementById(id);
+    if (!input) return;
+    input.value = '';
+    input.click();
+  }
+
+  document.getElementById('scan-btn')?.addEventListener('click', function () { pickFile('scan-file'); });
+  document.getElementById('rx-btn')?.addEventListener('click', function () { pickFile('rx-file'); });
+
+  document.getElementById('scan-file')?.addEventListener('change', function (event) {
+    var file = event.target.files && event.target.files[0];
+    if (!file || !requireLive()) return;
+
+    toast('Uploading photo…');
+    prepareImage(file)
+      .then(function (dataUrl) { return API.upload({ kind: 'meal', dataUrl: dataUrl }); })
+      .then(function (res) {
+        openModal({
+          title: 'Scan your meal',
+          sub: 'Photo saved. Tell Thynk what is on the plate to estimate it.',
+          photo: res.upload.url,
+          fields: [{ key: 'note', label: 'What is on the plate?', type: 'textarea', placeholder: 'e.g. 2 roti, 1 bowl dal, 1 piece fish' }],
+          validate: function (values) { return values.note ? '' : 'Describe the food to get an estimate'; },
+          submit: async function (values) {
+            var scan = await API.scan(res.upload.id, values.note);
+            applyState(scan.state);
+            switchPanel('meals');
+            toast('Meal logged · ' + fmt(scan.estimate.kcal) + ' kcal');
+          }
+        });
+      })
+      .catch(function (error) { toast(error.message); });
+  });
+
+  document.getElementById('rx-file')?.addEventListener('change', function (event) {
+    var file = event.target.files && event.target.files[0];
+    if (!file || !requireLive()) return;
+
+    toast('Uploading prescription…');
+    prepareImage(file)
+      .then(function (dataUrl) { return API.upload({ kind: 'prescription', dataUrl: dataUrl }); })
+      .then(function (res) { return API.prescription(res.upload.id); })
+      .then(function (res) {
+        if (res.state) applyState(res.state);
+        switchPanel('health');
+        toast(res.message || 'Prescription saved');
+      })
+      .catch(function (error) { toast(error.message); });
+  });
+
+  document.getElementById('dinner-log')?.addEventListener('click', async function () {
+    var note = (document.getElementById('dinner-note').value || '').trim();
+    if (!note) {
+      toast('Write what you ate first');
+      return;
+    }
+    if (MODE !== 'live') {
+      toast('Demo mode — run “node server/index.js” to estimate and log this');
+      return;
+    }
+
+    try {
+      var res = await API.meal({ text: note, tag: 'DINNER' });
+      applyState(res.state);
+      document.getElementById('dinner-note').value = '';
+      toast('Dinner logged · ' + fmt(res.meal.kcal) + ' kcal');
+    } catch (error) {
+      toast(error.message);
+    }
+  });
+
+  $$('[data-signout]').forEach(function (button) {
+    button.addEventListener('click', async function () {
+      if (MODE !== 'live') {
+        toast('Demo mode — run the server to sign in');
+        return;
+      }
+      try { await API.logout(); } catch (error) { /* ignore */ }
+      location.reload();
     });
   });
 
@@ -643,11 +1157,39 @@
     });
   }
 
-  function finishOnboarding() {
+  async function finishOnboarding() {
     if (!planReady) return;
 
-    var plan = planFor(PROFILE);
     var coach = CHARS[companion] || CHARS[0];
+
+    if (MODE === 'live') {
+      try {
+        var saved = await API.profile({
+          name: PROFILE.name,
+          age: PROFILE.age,
+          height: PROFILE.height,
+          weight: PROFILE.weight,
+          target: PROFILE.target,
+          gender: PROFILE.gender,
+          conditions: PROFILE.conditions,
+          goal: PROFILE.goal,
+          companion: companion
+        });
+        applyState(saved.state);
+        showDashboard();
+        var chat = document.getElementById('chat-log');
+        if (chat) {
+          chat.innerHTML = '';
+          pushBubble('Hi ' + PROFILE.name + '! I am ' + coach.name + '. Your plan is set — ask me anything about meals, steps, water, sleep or your medicines.', false);
+        }
+        toast('Plan saved — welcome, ' + PROFILE.name);
+      } catch (error) {
+        toast(error.message);
+      }
+      return;
+    }
+
+    var plan = planFor(PROFILE);
 
     data.user.name = PROFILE.name;
     data.steps.goal = plan.steps;
@@ -677,8 +1219,8 @@
     toast('Plan saved — welcome, ' + PROFILE.name);
   }
 
-  document.getElementById('login-btn')?.addEventListener('click', function () { showStep(0); });
-  document.getElementById('create-btn')?.addEventListener('click', function () { showStep(0); });
+  document.getElementById('login-btn')?.addEventListener('click', function () { authenticate('login'); });
+  document.getElementById('create-btn')?.addEventListener('click', function () { authenticate('signup'); });
 
   document.getElementById('onb-next')?.addEventListener('click', function () {
     if (step === 0 && !readProfile()) return;
@@ -760,4 +1302,6 @@
   showStep(-1);
 
   pushBubble('Hi ' + data.user.name + '! I am Jessica, your companion. Ask me about meals, steps, water, sleep or your medicines.', false);
+
+  boot();
 })();

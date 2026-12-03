@@ -38,7 +38,7 @@
           <div class="flex items-end justify-between gap-4">
             <div class="flex flex-wrap gap-2">
               <span class="pill bg-white/15 text-white">Private by design</span>
-              <span class="pill bg-white/15 text-white">Demo mode</span>
+              <span class="pill bg-white/15 text-white">Live tracking</span>
             </div>
             <div class="hidden w-[110px] shrink-0 sm:block" id="hero-blob"></div>
           </div>
@@ -67,7 +67,7 @@
         <!-- Sign in -->
         <div class="glass p-6 sm:p-8" id="step-login">
           <h2 class="text-2xl font-extrabold tracking-tight">Sign in</h2>
-          <p class="muted mt-1.5 text-[13px]">Demo mode. Any details work.</p>
+          <p class="muted mt-1.5 text-[13px]">Sign in, or create an account — your logs are saved to it.</p>
 
           <label class="mt-6 block">
             <span class="label">Email</span>
@@ -218,7 +218,9 @@
             </button>
           </div>
         </div>
-        <p class="muted px-1 text-[11px] leading-relaxed">Design rebuilt from the Thynk Android app · demo data</p>
+        <p class="muted px-1 text-[11px] leading-relaxed" id="mode-note">Demo mode · start the server to save your logs</p>
+        <p class="muted truncate px-1 text-[11px]" id="account-email"></p>
+        <button type="button" class="chip w-full justify-center" data-signout>Sign out</button>
       </div>
     </aside>
 
@@ -335,17 +337,21 @@
             <div class="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-[var(--track)] p-3">
               <div>
                 <p class="muted text-[11px]">Distance</p>
-                <p class="num text-sm">4.3 km</p>
+                <p class="num text-sm" id="steps-distance">4.3 km</p>
               </div>
               <div>
                 <p class="muted text-[11px]">Active</p>
-                <p class="num text-sm">1h 12m</p>
+                <p class="num text-sm" id="steps-active">1h 12m</p>
               </div>
               <div>
                 <p class="muted text-[11px]">Burned</p>
-                <p class="num text-sm">286 kcal</p>
+                <p class="num text-sm" id="steps-burned">286 kcal</p>
               </div>
             </div>
+
+            <button type="button" class="chip mt-3 w-full justify-center" id="steps-log">
+              <span data-i="plus" class="block h-3.5 w-3.5"></span> Log steps
+            </button>
           </div>
         </div>
 
@@ -369,6 +375,7 @@
             <p class="muted text-[13px]">sleep last night · goal <span id="sleep-goal">7h 30m</span></p>
             <div class="mt-4 flex h-10 items-end gap-[3px]" id="sleep-stages"></div>
             <p class="muted mt-1.5 text-[10px]">Awake · REM · Core · Deep</p>
+            <button type="button" class="chip mt-3 w-full justify-center" id="sleep-log">Log last night</button>
           </div>
         </div>
 
@@ -419,18 +426,19 @@
             </div>
             <div class="mt-5 flex h-12 items-end gap-[5px]" id="screen-bars"></div>
             <div class="mt-4 flex flex-wrap gap-1.5" id="screen-apps"></div>
+            <button type="button" class="chip mt-3 w-full justify-center bg-white/15 text-white" id="screen-log">Add screen time</button>
           </div>
         </div>
 
         <!-- Missing dinner -->
-        <div class="glass border-dashed p-5">
+        <div class="glass border-dashed p-5" id="dinner-card">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <p class="text-sm font-bold">Dinner not logged</p>
             <span class="pill">After 8:30 PM</span>
           </div>
           <p class="muted mt-1.5 text-[13px]">Forgot dinner? Write what you ate and Thynk estimates it.</p>
-          <textarea class="field mt-3" rows="2" placeholder="e.g. 2 atta rotis, 1 bowl dal, 1 piece fried rui fish"></textarea>
-          <button type="button" class="btn mt-3 w-full sm:w-auto" data-toast="Meal estimation needs the AI backend — demo only">Estimate and log</button>
+          <textarea class="field mt-3" rows="2" id="dinner-note" placeholder="e.g. 2 atta rotis, 1 bowl dal, 1 piece fried rui fish"></textarea>
+          <button type="button" class="btn mt-3 w-full sm:w-auto" id="dinner-log">Estimate and log</button>
         </div>
       </section>
 
@@ -451,7 +459,8 @@
               <span data-i="camera" class="block h-5 w-5"></span>
             </span>
           </div>
-          <button type="button" class="btn mt-4 w-full bg-white text-[#14213d] shadow-none sm:w-auto" data-toast="The camera opens in the Android build">Open camera</button>
+          <input type="file" accept="image/*" capture="environment" class="hidden" id="scan-file" />
+          <button type="button" class="btn mt-4 w-full bg-white text-[#14213d] shadow-none sm:w-auto" id="scan-btn">Open camera</button>
         </div>
 
         <div class="glass p-4 sm:p-5">
@@ -474,11 +483,15 @@
         <header>
           <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Health &amp; Meds</h1>
           <p class="muted mt-1 text-sm">Medicines, prescriptions and your coach</p>
+          <button type="button" class="chip mt-3" data-signout>Sign out</button>
         </header>
 
         <div class="grid gap-4 lg:grid-cols-2">
           <div class="space-y-2.5">
-            <h2 class="px-1 text-base font-bold">Today's medicines</h2>
+            <div class="flex items-center justify-between gap-2 px-1">
+              <h2 class="text-base font-bold">Today's medicines</h2>
+              <button type="button" class="chip" id="med-add">+ Add</button>
+            </div>
             <div class="space-y-2" id="meds-list"></div>
 
             <div class="glass flex items-center gap-3 p-4">
@@ -487,9 +500,10 @@
               </span>
               <div class="min-w-0 flex-1">
                 <p class="text-sm font-bold">Upload prescription</p>
-                <p class="muted text-[12px]">AI reads medicines and lab values</p>
+                <p class="muted text-[12px]">Photo or PDF — medicines are added to your list</p>
               </div>
-              <button type="button" class="chip" data-toast="Upload is handled by the AI backend — demo only">Upload</button>
+              <input type="file" accept="image/*,.pdf,.txt" class="hidden" id="rx-file" />
+              <button type="button" class="chip" id="rx-btn">Upload</button>
             </div>
           </div>
 
@@ -591,7 +605,22 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- One dialog for every quick log: steps, sleep, screen time, medicines, meal photos -->
+  <dialog id="log-modal" class="app-modal">
+    <div class="glass w-full max-w-md p-5">
+      <h3 class="text-lg font-extrabold tracking-tight" id="modal-title">Log</h3>
+      <p class="muted mt-1 text-[12px]" id="modal-sub"></p>
+      <img id="modal-photo" class="mt-3 hidden max-h-48 w-full rounded-2xl object-cover" alt="Uploaded meal" />
+      <div id="modal-fields" class="mt-4 space-y-3"></div>
+      <div class="mt-5 flex gap-2">
+        <button type="button" class="btn btn-soft flex-1" id="modal-cancel">Cancel</button>
+        <button type="button" class="btn flex-1" id="modal-save">Save</button>
+      </div>
+    </div>
+  </dialog>
+
   <script src="./js/data.js"></script>
+  <script src="./js/api.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>
